@@ -7,7 +7,7 @@ Created on Mon Dec  7 14:21:30 2026
 """
 import numpy as np
 from maze_env import make_maze, plot_maze
-path = np.array([[2, 3], [2, 3], [1, 3], [1, 2], [1, 1], [2, 1],
+path = np.array([[3, 3], [2, 3], [1, 3], [1, 2], [1, 1], [2, 1],
 [3, 1], [4, 1], [5, 1], [5, 2], [5, 3], [6, 3],])
 
 n=7
@@ -24,12 +24,12 @@ def valid_path(start):
             print("valid path")
         else:
             print("invalid path")
-    
-        
-end = path[-1]
+    for i in range(1, len(path)):
+        if np.linalg.norm(path[i] - path[i - 1]) == 1:
+            print("valid")
+    else:
+        print("invalid step")
 
-if end[0]==end[0] and end[1]==end[1]:
-    print("ends at the exit")
 
     
 valid_path(start)
