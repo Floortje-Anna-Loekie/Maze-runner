@@ -7,16 +7,24 @@ Created on Mon Dec  7 14:21:30 2026
 """
 import numpy as np
 from maze_env import make_maze, plot_maze
-path = np.array([[3, 3], [2, 3], [1, 3], [1, 2], [1, 1], [2, 1],
-[3, 1], [4, 1], [5, 1], [5, 2], [5, 3], [6, 3]])
+path = np.array([[2, 3], [2, 3], [1, 3], [1, 2], [1, 1], [2, 1],
+[3, 1], [4, 1], [5, 1], [5, 2], [5, 3], [6, 3],])
 
 n=7
 maze, start = make_maze(n, seed=12345)
 
 def valid_path(start):
     
-    if start[0]==start[0] and start[1] == start[1]:
+    if path[0,0]==start[0] and path[0,1] == start[1]:
         print("starts at start")
+    else:
+        print("does not start at start")
+    for p in path:
+        if maze[tuple(p)] == False:
+            print("valid path")
+        else:
+            print("invalid path")
+    
         
 end = path[-1]
 
