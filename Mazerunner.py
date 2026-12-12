@@ -12,7 +12,7 @@ from maze_env import make_maze, plot_maze
 # [3, 1], [4, 1], [5, 1], [5, 2], [5, 3], [6, 3],])
 
 
-n=45
+n=15
 i = 0
 j = 0
 end = [0,0]
@@ -28,26 +28,6 @@ for i in range(n-1):
     if maze[n-1, i] == False:
         end = [n-1, i]
 
-def has_visited(pt, previous_path):
-    """
-    Checks if the path of already visted this space to prevent loops
-
-    Parameters
-    ----------
-    pt : array
-        The space to which we can travel from our current position
-    previous_path : list
-        A list of a spaces that have already been visited.
-
-    Returns
-    -------
-    bool
-    Returns whether or not we have already visited the path to prevent loops.
-    """
-    for j in previous_path:
-        if j[0] == pt[0] and j[1] == pt[1]:
-            return True
-    return False
 
 def find_shortest_list(lists):
     """
@@ -74,7 +54,7 @@ def find_shortest_list(lists):
     return shortest
 
 # def valid_path(start):
-def way_out(maze, previous_path, best):
+def way_out(maze, previous_path, best, visited):
     """
     Finds all path that complete the maze without loops, and then finds the shortest among all paths.
 
@@ -99,50 +79,57 @@ def way_out(maze, previous_path, best):
     #are we at an exit
     if current[0] == end[0] and current[1] == end[1]:
         best["length"] = len(previous_path)
-        return previous_path
+        return previous_path.copy()
     results = []
     #can we go up
     if maze[current_row - 1, current_col] == False:  #Checks if the space above the current position is a wall
         pt = (current_row -1, current_col)
-        if has_visited(pt, previous_path) == False: #Checks wheter or not the space has already been visited
-            new_path = previous_path.copy()
-            new_path.append(pt)  #Records the move to a new space
-            result = way_out(maze, new_path, best) #
+        if pt not in visited: #Checks wheter or not the space has already been visited
+            visited.add(pt)
+            previous_path.append(pt)  #Records the move to a new space
+            result = way_out(maze, previous_path, best, visited) #
             if result != None:
                 results.append(result)
-                
+            previous_path.pop()
+            visited.remove(pt)
             
     #can we go down
     if maze[current_row + 1, current_col] == False:
         pt = (current_row + 1, current_col)
-        if has_visited(pt, previous_path) == False:
-            new_path = previous_path.copy()
-            new_path.append(pt)
-            result = way_out(maze, new_path, best)
+        if pt not in visited:
+            visited.add(pt)
+            previous_path.append(pt)
+            result = way_out(maze, previous_path, best, visited)
             if result != None:
                 results.append(result)
+            previous_path.pop() 
+            visited.remove(pt)
                 
     
     #can we go left
     if maze[current_row, current_col - 1] == False:
         pt = (current_row , current_col - 1)
-        if has_visited(pt, previous_path) == False:
-            new_path = previous_path.copy()
-            new_path.append(pt)
-            result = way_out(maze, new_path, best)
+        if pt not in visited:
+            visited.add(pt)
+            previous_path.append(pt)
+            result = way_out(maze, previous_path, best, visited)
             if result != None:
                 results.append(result)
+            previous_path.pop()
+            visited.remove(pt)
                
    
     #can we go right
     if maze[current_row , current_col + 1] == False:
         pt = (current_row , current_col + 1)
-        if has_visited(pt, previous_path) == False:
-            new_path = previous_path.copy()
-            new_path.append(pt)
-            result = way_out(maze, new_path, best)
+        if pt not in visited:
+            visited.add(pt)
+            previous_path.append(pt)
+            result = way_out(maze, previous_path, best, visited)
             if result != None:
                 results.append(result)
+            previous_path.pop()
+            visited.remove(pt)
                 
     
     #find the shortest path
@@ -174,7 +161,8 @@ def way_out(maze, previous_path, best):
 print(end)
 # valid_path(start)
 best = {"length": None}
-shortest = way_out(maze, [(int(start[0]), int(start[1]))], best)
+start_tuple = (int(start[0]), int(start[1]))
+shortest = way_out(maze, [start_tuple], best, {start_tuple})
 # #fig = plot_maze(maze,start)
 # print(shortest)
 plot_maze(maze, start, path=np.asarray(shortest))
