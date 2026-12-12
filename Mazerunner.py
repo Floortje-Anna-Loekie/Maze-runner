@@ -122,7 +122,7 @@ print(end)
 shortest = way_out(maze,[start.tolist()])
 #fig = plot_maze(maze,start)
 print(shortest)
-plot_maze(maze, start, path=shortest)
+plot_maze(maze, start, path=np.asarray(shortest))
 
 #move in the directions of the end point if square is true moves in the next best direction
 
