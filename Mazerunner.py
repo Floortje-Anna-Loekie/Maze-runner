@@ -16,7 +16,7 @@ n=7
 i = 0
 j = 0
 end = [0,0]
-maze, start = make_maze(7, seed=None)
+maze, start = make_maze(n, seed=12345)
 
 for i in range(n-1):
     if maze[0,i] == False:
@@ -42,7 +42,7 @@ for i in range(n-1):
             print("invalid path")
     for i in range(1, len(path)):
         if np.linalg.norm(path[i] - path[i - 1]) == 1:
-            print("valid")
+            print("valid step")
     else:
         print("invalid step")
 
@@ -53,7 +53,20 @@ for i in range(n-1):
 print(end)
 # valid_path(start)
 
-fig = plot_maze(maze,start)
+
 plot_maze(maze, start, path=path)
+
+#bepaal de uitgang
+#kijk in de plekken waar maze = false
+#for i in maze:
+    #if maze == false:
+        #possible path = possible path + die waarde van maze 
+
+#beweeg in de richting van de uitgang
+
+#voeg toe aan array met geweest
+#if maze = true en de rest ook true
+#ga terug naar het punt waar niet het geval
+# herhaal dit tot de uitgang
 
 
