@@ -149,11 +149,11 @@ def way_out_recursive(maze, previous_path, best, visited):
 
 
 # valid_path(start)
-mean_times = []
+mean_times = []# empty lists for appending
 n_values = []
-for n in range(7,15,2):
+for n in range(7,30,2): #makes different mazes in a range
     times = []
-    for r in range(0,30):
+    for r in range(0,30):#repeats for every maze 30 times
         
         
         i = 0
@@ -161,7 +161,7 @@ for n in range(7,15,2):
         end = [0,0]
         maze, start = make_maze(n, seed=None)
 
-        for i in range(n-1):
+        for i in range(n-1):#finds the exit of the maze
             if maze[0,i] == False:
                 end = [0,i]
             if maze[i, 0] == False:
@@ -174,24 +174,25 @@ for n in range(7,15,2):
         print(end)
         start_tuple = (int(start[0]), int(start[1]))
         shortest = way_out(maze, start_tuple)
-    # #fig = plot_maze(maze,start)
-# print(shortest)
-#plot_maze(maze, start, path=np.asarray(shortest))
-        end_time = time.perf_counter()
-        elapsed = end_time-start_time
+   
+        end_time = time.perf_counter() #ends the time
+        elapsed = end_time-start_time #calculates the elapsed time
+        
         print(f"Execution time: {elapsed:.6f} seconds")
-        times.append(elapsed)
+        times.append(elapsed)# adds it to an list
     
         
-    mean_times.append(np.mean(times))
-    n_values.append(n)    
-        #plot_maze(maze, start, path=np.asarray(shortest))
+    mean_times.append(np.mean(times))#calculates the mean of the times in times and adds them to a list
+    n_values.append(n)#puts the values of n in a list
+       
+    
     print(mean_times)
-#move in the directions of the end point if square is true moves in the next best direction
-plt.loglog(n_values,mean_times)
-#move in the directions of the end point if square is true moves in the next best direction
 
-n=1000000
-t = 1.5e-8 * n**5.3
+#plotting on a loglog scale
+plt.loglog(n_values,mean_times)
+
+
+n=1000000 #for last excersize  
+t = 1.5e-8 * n**5.3 #calculated relation by hand
 print(t)
 

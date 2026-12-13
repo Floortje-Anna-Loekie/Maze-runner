@@ -142,11 +142,11 @@ def way_out(maze, previous_path, best, visited):
 # if end[0]==end[0] and end[1]==end[1]:
 #     print("ends at the exit")
 
-mean_times = []
+mean_times = [] # empty lists for appending
 n_values = []
-for n in range(7,25,2):
+for n in range(7,25,2): #makes different mazes in a range
     times = []
-    for r in range(0,30):
+    for r in range(0,30):#repeats for every maze 30 times
         i = 0
         j = 0
         end = [0,0]
@@ -155,7 +155,7 @@ for n in range(7,25,2):
     
     
     
-        for i in range(n-1):
+        for i in range(n-1): #finds the exit of the maze
             if maze[0,i] == False:
                 end = [0,i]
             if maze[i, 0] == False:
@@ -165,24 +165,23 @@ for n in range(7,25,2):
             if maze[n-1, i] == False:
                 end = [n-1, i]
         
-        start_time = time.perf_counter()
+        start_time = time.perf_counter() # starts the time
         print(end)
-        
-        best = {"length": None}
+        #execute the algorithm
+        best = {"length": None} 
         
         start_tuple = (int(start[0]), int(start[1]))
         shortest = way_out(maze, [start_tuple], best, {start_tuple})
-        # #fig = plot_maze(maze,start)
-        # print(shortest)
-        end_time = time.perf_counter()
-        elapsed = end_time-start_time
+        
+        end_time = time.perf_counter() #ends the time
+        elapsed = end_time-start_time #calculates the elapsed time
         print(f"Execution time: {elapsed:.6f} seconds")
-        times.append(elapsed)
+        times.append(elapsed)# adds it to an list
     
         
-    mean_times.append(np.mean(times))
-    n_values.append(n)    
+    mean_times.append(np.mean(times))#calculates the mean of the times in times and adds them to a list
+    n_values.append(n)#puts the values of n in a list    
         #plot_maze(maze, start, path=np.asarray(shortest))
     print(mean_times)
-#move in the directions of the end point if square is true moves in the next best direction
-plt.plot(n_values,mean_times)
+#plotting on a loglog scale
+plt.loglog(n_values,mean_times)
