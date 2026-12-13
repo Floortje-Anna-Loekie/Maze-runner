@@ -15,9 +15,9 @@ from maze_env import make_maze, plot_maze
 n=101
 i = 0
 j = 0
-end = [0,0]
-maze, start = make_maze(n, seed=12345)
+maze, start = make_maze(n, seed=None)
 
+#Looks for the exit of the maze, by looking for the 1 point in the outer ring that is not a wall
 for i in range(n-1):
     if maze[0,i] == False:
         end = [0,i]
@@ -28,146 +28,105 @@ for i in range(n-1):
     if maze[n-1, i] == False:
         end = [n-1, i]
 
+print(end)
 
-def find_shortest_list(lists):
+def exists_in_paths(paths, pt):
     """
-    Finds the shortest path of all possible paths to complete the maze.
+    Checks if the new current point has already been visited. To stop loops and stop the way_out function when a space has already been visited
 
     Parameters
     ----------
-    lists : list
-        A list of all possible paths to complete the maze
+    paths : list
+        All paths that the way_out function tries. 
+    pt : tuple
+        The new point the way out function tries to visit
 
     Returns
     -------
-    shortest : list
-        The shortest path of all possible paths
+    bool
+        False = the space has not been visited before. True = the space has been visited before.
     """
-    if not lists:
-        return None
-
-    shortest = lists[0]
-    for sublist in lists[1:]:
-        if len(sublist) < len(shortest):
-            shortest = sublist
-
-    return shortest
-
-def exists_in_paths(paths, pt):
-    for path in paths:
-        for x in path:
-            if pt == x:
+    for path in paths:      #checks all possible paths
+        for x in path:      #checks a point in on of the paths
+            if pt == x:     #checks if the point we want to visit is already in a path
                 return True
     return False
 
 def way_out(maze, start):
-    partial_paths = [[start]]
-    directions = [(-1,0), (1,0), (0,-1), (0,1)]
-    steps = 1
-    while True:
-        extended_paths = []
-        for partial_path in partial_paths:
-            current_pt = partial_path[-1]
-            current_row, current_col = current_pt
-            if current_row == end[0] and current_col == end[1]:
-                return partial_path
-            for dr, dc in directions:
-                new_row = current_row + dr
-                new_col = current_col + dc
-                if maze[new_row, new_col] == False:  #Checks if the space above the current position is a wall
-                    pt = (new_row, new_col)
-                    if exists_in_paths(extended_paths, pt) == False:   
-                        new_path = partial_path.copy()
-                        new_path.append(pt)
-                        extended_paths.append(new_path)
-        partial_paths = extended_paths
-        print(steps, len(partial_paths))
-        steps = steps + 1
-
-            
-
-# def valid_path(start):
-def way_out_recursive(maze, previous_path, best, visited):
     """
-    Finds all path that complete the maze without loops, and then finds the shortest among all paths.
+    Finds the shortest path to the exit of the maze. By 
 
     Parameters
     ----------
     maze : array of bool
-        An array that shows where there are walls (True) and where there can be a path (False)
-    previous_path : list
-        A list of a spaces that have already been visited.
+        The array that describes what the maze looks like 
+    start : array of int64
+        The starting position of the maze
 
     Returns
     -------
-    Result: list
-        The shortest path to complete the maze
+    list
+        Returns the shortest path from the start to the exit
     """
-    if len(previous_path) >= ((n-2)*(n-2) + 1):
-        return None
-    if best["length"] != None and len(previous_path) >= best["length"]:
-        return None
-    current = previous_path[-1]
-    current_row, current_col = current
-    #are we at an exit
-    if current[0] == end[0] and current[1] == end[1]:
-        best["length"] = len(previous_path)
-        return previous_path.copy()
-    results = []
-    
-    directions = [(-1,0), (1,0), (0,-1), (0,1)]
-    for dr, dc in directions:
-        new_row = current_row + dr
-        new_col = current_col + dc
-        if maze[new_row, new_col] == False:  #Checks if the space above the current position is a wall
-            pt = (new_row, new_col)
-            if pt not in visited: #Checks wheter or not the space has already been visited
-                visited.add(pt)
-                previous_path.append(pt)  #Records the move to a new space
-                result = way_out(maze, previous_path, best, visited) #
-                if result != None:
-                    results.append(result)
-                previous_path.pop()
-                visited.remove(pt)
-            
+    partial_paths = [[start]]                    #a list to report all previously visited spaces
+    directions = [(-1,0), (1,0), (0,-1), (0,1)]  #directions to go up, down, left or right
+    steps = 1                                    
+    while True:
+        extended_paths = []
+        for partial_path in partial_paths:
+            current_pt = partial_path[-1]       #selects the current space
+            current_row, current_col = current_pt
+            if current_row == end[0] and current_col == end[1]:  #if the function has reached the exit the function stops
+                return partial_path
+            for dr, dc in directions:
+                new_row = current_row + dr #goes one space up, down, left and right
+                new_col = current_col + dc
+                if maze[new_row, new_col] == False:  #Checks if the space above the current position is a wall
+                    pt = (new_row, new_col)
+                    if exists_in_paths(extended_paths, pt) == False:   #Checks if the space has already been visited
+                        new_path = partial_path.copy() #creates a new copy of the previous path to prevent spaces to get overwritten
+                        new_path.append(pt) #puts the new path in the list of previous paths
+                        extended_paths.append(new_path) #puts the new path in the list of all paths
+        partial_paths = extended_paths
+        print(steps, len(partial_paths)) #shows that the code is still running
+        steps = steps + 1
 
-                
-    
-    #find the shortest path
-    result = find_shortest_list(results)
-    if result != None:
-        print(current, len(previous_path), result[-1])
-    return result
+start_tuple = (int(start[0]), int(start[1])) #puts the start in the correct form
+shortest = way_out(maze, start_tuple) #computes the shortest path
+
+plot_maze(maze, start, path=np.asarray(shortest)) #plots the maze
+
+#assignment 1
+
+# for i in range(n-1):
+#     if maze[0,i] == False:
+#         end = [0,i]
+#     if maze[i, 0] == False:
+#         end = [i, 0]
+#     if maze[i,n-1] == False:
+#         end = [i, n-1]
+#     if maze[n-1, i] == False:
+#         end = [n-1, i]
         
-
-    # if path[0,0]==start[0] and path[0,1] == start[1]:
-    #     print("starts at start")
-    # else:
-    #     print("does not start at start")
-    # for p in path:
-    #     if maze[tuple(p)] == False:
-    #         print("valid path")
-    #     else:
-    #         print("invalid path")
-    # for i in range(1, len(path)):
-    #     if np.linalg.norm(path[i] - path[i - 1]) == 1:
-    #         print("valid")
-    # else:
-    #     print("invalid step")
-
-
+# if path[0,0]==start[0] and path[0,1] == start[1]:
+#     print("starts at start")
+# else:
+#     print("does not start at start")
+# for p in path:
+#     if maze[tuple(p)] == False:
+#         print("valid path")
+#     else:
+#         print("invalid path")
+# for i in range(1, len(path)):
+#     if np.linalg.norm(path[i] - path[i - 1]) == 1:
+#         print("valid")
+# else:
+#     print("invalid step")
 # if end[0]==end[0] and end[1]==end[1]:
 #     print("ends at the exit")
 
-print(end)
-# valid_path(start)
+#assignment 3 Pseudocode
 
-start_tuple = (int(start[0]), int(start[1]))
-shortest = way_out(maze, start_tuple)
-# #fig = plot_maze(maze,start)
-# print(shortest)
-plot_maze(maze, start, path=np.asarray(shortest))
 
-#move in the directions of the end point if square is true moves in the next best direction
 
 
