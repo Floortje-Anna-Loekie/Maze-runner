@@ -29,22 +29,6 @@ for i in range(n-1):
         end = [n-1, i]
 
 
-<<<<<<< HEAD
-    if path[0,0]==start[0] and path[0,1] == start[1]:
-        print("starts at start")
-    else:
-        print("does not start at start")
-    for p in path:
-        if maze[tuple(p)] == False:
-            print("valid path")
-        else:
-            print("invalid path")
-    for i in range(1, len(path)):
-        if np.linalg.norm(path[i] - path[i - 1]) == 1:
-            print("valid step")
-    else:
-        print("invalid step")
-=======
 def find_shortest_list(lists):
     """
     Finds the shortest path of all possible paths to complete the maze.
@@ -169,7 +153,6 @@ def way_out(maze, previous_path, best, visited):
     #         print("valid")
     # else:
     #     print("invalid step")
->>>>>>> main
 
 
 # if end[0]==end[0] and end[1]==end[1]:
@@ -184,24 +167,6 @@ shortest = way_out(maze, [start_tuple], best, {start_tuple})
 # print(shortest)
 plot_maze(maze, start, path=np.asarray(shortest))
 
-<<<<<<< HEAD
-
-plot_maze(maze, start, path=path)
-=======
 #move in the directions of the end point if square is true moves in the next best direction
->>>>>>> main
-
-#bepaal de uitgang
-#kijk in de plekken waar maze = false
-#for i in maze:
-    #if maze == false:
-        #possible path = possible path + die waarde van maze 
-
-#beweeg in de richting van de uitgang
-
-#voeg toe aan array met geweest
-#if maze = true en de rest ook true
-#ga terug naar het punt waar niet het geval
-# herhaal dit tot de uitgang
 
 
