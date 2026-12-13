@@ -126,6 +126,11 @@ plot_maze(maze, start, path=np.asarray(shortest)) #plots the maze
 #     print("ends at the exit")
 
 #assignment 2
+# It explores all possible locations it can explore.
+# It creates a list of all location it has already visited. And checks if the new location has already been visited.
+# It looks for the exit by looking for the only false location in the outer ring of the maze.
+# it does not choose between them it keeps looking in all possible locations for all possible paths.
+# it aims to find the shortest path. By having the code take one step in every possible directions for a paths and excluding the locations that have already been visited. When it finds the exit it is automatically the shortest path.
 
 #assignment 3 Pseudocode
 # Function way_out
@@ -139,6 +144,14 @@ plot_maze(maze, start, path=np.asarray(shortest)) #plots the maze
 # check if one of the moves is a wall
 # check if the space has already been visited before
 # put the new coordinate in the path
+
+#assignment 4 Implementation
+#n=7, seed = 12345
+#n=7, seed = None 2x
+#n=15, seed = None 2x
+#n=45, seed = None 2x
+#n=75, seed = 12345, 12344
+#n=101, seed = 12345, 12344
 
 
 
