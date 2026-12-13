@@ -15,7 +15,7 @@ from maze_env import make_maze, plot_maze
 n=101
 i = 0
 j = 0
-maze, start = make_maze(n, seed=None)
+maze, start = make_maze(n, seed=12345)
 
 #Looks for the exit of the maze, by looking for the 1 point in the outer ring that is not a wall
 for i in range(n-1):
@@ -125,7 +125,20 @@ plot_maze(maze, start, path=np.asarray(shortest)) #plots the maze
 # if end[0]==end[0] and end[1]==end[1]:
 #     print("ends at the exit")
 
+#assignment 2
+
 #assignment 3 Pseudocode
+# Function way_out
+# path starts at start
+# can move one space to the right, left, up, and down
+# while loop
+# empty path 
+# current position is the last recorded position in the path
+# check if the path has reached the end
+# use directions to check all possible moves from the current position
+# check if one of the moves is a wall
+# check if the space has already been visited before
+# put the new coordinate in the path
 
 
 
