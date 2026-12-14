@@ -185,3 +185,6 @@ for n in range(7,25,2): #makes different mazes in a range
     print(mean_times)
 #plotting on a loglog scale
 plt.loglog(n_values,mean_times)
+n=1000000 #for last excersize  
+t = 2.27e-10 * n**6.64 #calculated relation by hand
+print(t)
