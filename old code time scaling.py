@@ -144,7 +144,7 @@ def way_out(maze, previous_path, best, visited):
 
 mean_times = [] # empty lists for appending
 n_values = []
-for n in range(7,25,2): #makes different mazes in a range
+for n in range(7,15,2): #makes different mazes in a range
     times = []
     for r in range(0,30):#repeats for every maze 30 times
         i = 0
@@ -185,6 +185,9 @@ for n in range(7,25,2): #makes different mazes in a range
     print(mean_times)
 #plotting on a loglog scale
 plt.loglog(n_values,mean_times)
+plt.xlabel("size of the maze")
+plt.ylabel("Time(s)")
+plt.grid(True)
 n=1000000 #for last excersize  
 t = 2.27e-10 * n**6.64 #calculated relation by hand
 print(t)

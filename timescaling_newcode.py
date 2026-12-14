@@ -190,7 +190,9 @@ for n in range(7,30,2): #makes different mazes in a range
 
 #plotting on a loglog scale
 plt.loglog(n_values,mean_times)
-
+plt.xlabel("size of the maze")
+plt.ylabel("Time(s)")
+plt.grid(True)
 
 n=1000000 #for last excersize  
 t = 1.5e-8 * n**5.3 #calculated relation by hand
